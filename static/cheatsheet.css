@@ -1,0 +1,56 @@
+.cheatsheet {
+  padding-block: 1.5rem;
+}
+
+.cheatsheet .steps {
+  display: grid;
+  gap: 1.25em 1.5em;
+}
+
+.cheatsheet section {
+  border-top: 2px solid #375eab;
+  padding-top: .6em;
+  min-width: 0;
+}
+
+.cheatsheet h2 {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.cheatsheet section pre {
+  display: block;
+  font-size: .875em;
+  margin: 0 0 .6em;
+}
+
+.cheatsheet p code {
+  font-size: .9em;
+}
+
+.cheatsheet code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cheatsheet section p {
+  margin: 0;
+}
+
+@media screen and (min-width: 48em), print {
+  .cheatsheet .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@page { margin: 15mm; }
+
+@media print {
+  .navbar { display: none; }
+  .page .container { max-width: none; padding: 0; }
+  .cheatsheet { padding: 0; font-size: 12pt; }
+  .cheatsheet h1 { font-size: 22pt; }
+  .cheatsheet section { break-inside: avoid; border-color: currentColor; }
+  .cheatsheet pre { border: 0; padding: 0; }
+  .cheatsheet a { color: inherit; text-decoration: none; }
+}

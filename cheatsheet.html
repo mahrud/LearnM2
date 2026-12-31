@@ -1,0 +1,67 @@
+---
+layout: page
+title: Macaulay2 Cheat Sheet
+permalink: /cheatsheet/
+---
+
+<link rel="stylesheet" href="{{ '/static/cheatsheet.css' | relative_url }}">
+
+<div class="cheatsheet language-none">
+  <h1>{{ page.title }}</h1>
+  <p>This sheet uses the twisted cubic from
+    <a href="{{ '/' | relative_url }}#a-first-example">A First Example</a>.
+    Run the commands in order in a fresh session. A trailing semicolon suppresses output.</p>
+
+  <div class="steps">
+    <section>
+      <h2>1. Define a ring</h2>
+      <pre><code>R = QQ[x, y, z, w];
+vars R</code></pre>
+      <p>Work over the rational numbers (<code>QQ</code>).
+        Check the variable order <code>x, y, z, w</code> before defining the curve.</p>
+    </section>
+
+    <section>
+      <h2>2. Find the equations</h2>
+      <pre><code>I = monomialCurveIdeal(R, {1, 2, 3});
+gens I</code></pre>
+      <p>The three columns give the quadratic generators of the ideal
+        <code>I</code>. For example, <code>y^2 - x*z</code> vanishes on the curve.</p>
+    </section>
+
+    <section>
+      <h2>3. Test membership</h2>
+      <pre><code>(y^2 - x*z) % I
+y^2 % I</code></pre>
+      <p>A remainder of <code>0</code> means the first polynomial belongs to
+        <code>I</code>. The second leaves <code>x*z</code>, so it lies outside <code>I</code>.</p>
+    </section>
+
+    <section>
+      <h2>4. Check dimension and degree</h2>
+      <pre><code>dim(R/I)
+degree I</code></pre>
+      <p>The coordinate ring has dimension <code>2</code>. Subtract one for the
+        projective curve, which has dimension <code>1</code> and degree <code>3</code>.</p>
+    </section>
+
+    <section>
+      <h2>5. Read the Betti table</h2>
+      <pre><code>C = res I;
+betti C</code></pre>
+      <p>The total row <code>1 3 2</code> gives the ranks in the resolution of
+        <code>R/I</code>. The three quadrics have two minimal relations
+        with linear coefficients.</p>
+    </section>
+
+    <section>
+      <h2>6. Look up a command</h2>
+      <pre><code>? monomialCurveIdeal
+help monomialCurveIdeal</code></pre>
+      <p>Use <code>?</code> for a short synopsis or <code>help</code> for the full
+        documentation. Replace <code>monomialCurveIdeal</code> with another command
+        such as <code>betti</code>.</p>
+    </section>
+  </div>
+  <p class="d-none d-print-block mt-4"><a href="{{ '/' | absolute_url }}">{{ '/' | absolute_url }}</a></p>
+</div>

@@ -84,8 +84,8 @@ betti C
   <h4>Learn by Reading</h4>
   - [Getting Started](help/#Macaulay2Doc::Macaulay2Doc#getting-started)
   - [Computations Book](book)
-  {% comment %}
   - [Cheat Sheet](cheatsheet)
+  {% comment %}
   - [Beginning Macaulay2](packages/#BeginningMacaulay2)
   {% endcomment %}
  </div>
